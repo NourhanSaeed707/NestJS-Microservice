@@ -1,4 +1,5 @@
 import {
+  CanActivate,
   ExecutionContext,
   ForbiddenException,
   Injectable,
@@ -58,5 +59,17 @@ export class JwtAuthGuard implements CanActivate {
     ]);
     if(requiredRole === 'admin'&& user.role !== 'admin') {
       throw new ForbiddenException('Admin access required');
+    }
+    return true;
   }
 }
+
+// CanActivate: Interface that tells NestJS that this class is guard.
+// ExecutionContext: Gives us information about the currect requrest, such as the controller, the handler, and the request object.
+// ForbiddenException: Return a 403 when the user doesn't have permission to access a resource.
+// Injectable: Decorator makes this class available for dependency injection. 
+// UnauthorizedException: Returns HTTP 401 when authentication fails.
+// Reflector: reads metadata that attached to controller or routes by decorators. In this case, it reads the @Public() decorator to determine if the route is public or not.
+// getHandler(): Gets the current route method.
+// getClass(): Gets the controller class.
+// getAllAndOverride(): Looks for metadata on the route first, then the controller.
