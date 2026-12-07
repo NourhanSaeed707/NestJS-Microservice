@@ -43,15 +43,14 @@ export class AuthService {
       }
       // This will fetch the current user from Clerk's API if it's not exists it token.
       const user = await this.clerk.users.getUser(clerkUserId);
-      const primaryEmail = user.emailAddresses.find(
+      const primaryEmailAddress = user.emailAddresses.find(
         (email) => email.id === user.primaryEmailAddressId,
-      );
-      user.emailAddresses[0]?.emailAddress;
+      )?.emailAddress;
       const fullName = [user.firstName, user.lastName].filter(Boolean).join(' ') ||
-      user.username || primaryEmail || clerkUserId;
+        user.username || primaryEmailAddress || clerkUserId;
       return {
         clerkUserId,
-        email: emailFromToken || primaryEmail  ,
+        email: emailFromToken || primaryEmailAddress || '',
         name: nameFromToken || fullName,
         role,
       };

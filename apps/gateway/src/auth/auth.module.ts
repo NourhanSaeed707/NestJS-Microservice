@@ -3,9 +3,11 @@ import { UsersModule } from '../users/user.module.js';
 import { AuthService } from './auth.service.js';
 import { JwtAuthGuard } from './jwt-auth-guard.js';
 import { APP_GUARD } from '@nestjs/core';
+import { AuthController } from './auth.controller.js';
 
 @Module({
   imports: [UsersModule],
+  controllers: [AuthController],
   providers: [
     AuthService,
     {

@@ -13,6 +13,7 @@ import { AuthModule } from './auth/auth.module.js';
     ConfigModule.forRoot({
       isGlobal: true,
     }),
+    // Connect out gateway to our mongo users.
     MongooseModule.forRoot(process.env.MONGO_URI_USERS as string),
     UsersModule,
     AuthModule,

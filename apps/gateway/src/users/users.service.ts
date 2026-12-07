@@ -27,7 +27,7 @@ export class UserService {
         }
       },
       {
-        new: true, // This will return the updated document rather than the original
+        returnDocument: 'after',
         upsert: true, // This will create a new document if no document matches the filter
         setDefaultsOnInsert: true // This will apply the default values specified in the schema when creating a new document
       }

@@ -2,6 +2,7 @@ import { Controller, Get, Inject } from '@nestjs/common';
 import { GatewayService } from './gateway.service.js';
 import { ClientProxy } from '@nestjs/microservices';
 import { firstValueFrom } from 'rxjs';
+import { Public } from './auth/public.decorator.js';
 
 @Controller()
 export class GatewayController {
@@ -13,6 +14,7 @@ export class GatewayController {
   ) { }
 
   @Get('/health')
+  @Public()
   async health() {
     const ping = async (serviceName: string, client: ClientProxy) => {
       console.log(serviceName);
