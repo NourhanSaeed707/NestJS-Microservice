@@ -2,9 +2,20 @@ import { Module } from '@nestjs/common';
 import { GatewayController } from './gateway.controller.js';
 import { GatewayService } from './gateway.service.js';
 import { ClientsModule, Transport } from '@nestjs/microservices';
+import { ConfigModule } from '@nestjs/config';
+import { MongooseModule } from '@nestjs/mongoose';
+import { UsersModule } from './users/user.module.js';
+import { AuthModule } from './auth/auth.module.js';
 
 @Module({
   imports: [
+    // Load .env into process.env
+    ConfigModule.forRoot({
+      isGlobal: true,
+    }),
+    MongooseModule.forRoot(process.env.MONGO_URI_USERS as string),
+    UsersModule,
+    AuthModule,
     ClientsModule.register([
       {
         name: 'CATALOG_CLIENT',
