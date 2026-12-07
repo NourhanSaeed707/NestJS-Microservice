@@ -10,4 +10,4 @@ import { UserService } from './users.service.js';
   providers: [UserService],
   exports: [UserService],
 })
-export class UserModule {}
+export class UsersModule {}

@@ -38,11 +38,10 @@ export class JwtAuthGuard implements CanActivate {
       ? authorization.slice('Bearer '.length).trim()
       : '';
     if (!token) {
-      throw new UnauthorizedException('Misssing token');
+      throw new UnauthorizedException('Missing token');
     }
     // verify the token
-    const identifyAuthUser =
-      await this.authService.verifyAndBuildContext(token);
+    const identifyAuthUser = await this.authService.verifyAndBuildContext(token);
     const dbUser = await this.userService.upsertAuthUser({
       clerkUserId: identifyAuthUser?.clerkUserId ?? '',
       name: identifyAuthUser?.name ?? '',
@@ -54,6 +53,7 @@ export class JwtAuthGuard implements CanActivate {
     };
     // attach user so controllers can read it via @currentUser() decorator
     req.user = user;
+    //we use Reflactor to check whether the route or controller has role metadata attached to it.
     const requiredRole = this.reflector.getAllAndOverride<string>(REQUIRED_ROLE_KEY, [
       context.getHandler(), context.getClass()
     ]);
@@ -72,4 +72,7 @@ export class JwtAuthGuard implements CanActivate {
 // Reflector: reads metadata that attached to controller or routes by decorators. In this case, it reads the @Public() decorator to determine if the route is public or not.
 // getHandler(): Gets the current route method.
 // getClass(): Gets the controller class.
-// getAllAndOverride(): Looks for metadata on the route first, then the controller.
+// getAllAndOverride(): Looks for metadata on the route first, then the controller. we use to apply @Public decorator to either the route or the controller. If the route has @Public, it will override the controller's metadata. If neither has @Public, it will return undefined.
+// switchToHttp(): Tells NestJS that we handling a HTTP request. We can also handle WebSocket or RPC requests, but we are only handling HTTP requests in this project.
+// getRequest(): Gets the actual request object.
+// as: any: Tells TypeScript not to check the request's specific type.
