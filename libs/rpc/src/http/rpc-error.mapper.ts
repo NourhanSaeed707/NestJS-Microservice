@@ -6,6 +6,7 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 
+// This file is to map RPC Error into an HTTP error.
 export function mapRpcErrorToHttp(err: any): never {
   const payload = err?.error ?? err;
   const code = payload?.code as string | undefined;
