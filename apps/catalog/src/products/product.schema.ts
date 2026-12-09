@@ -1,6 +1,7 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { HydratedDocument } from 'mongoose';
 
+// This tells typescript This is a product retrieved from MongoDB and it also has Mangoose document methods.
 export type ProductDocument = HydratedDocument<Product>;
 
 export type ProductStatus = 'DRAFT' | 'ACTIVE';
@@ -26,4 +27,5 @@ export class Product {
   createdByClerkUserId?: string;
 }
 
+// This convert your Product class into Mongoose Schema.
 export const ProductSchema = SchemaFactory.createForClass(Product);
