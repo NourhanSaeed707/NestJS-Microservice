@@ -23,11 +23,6 @@ export function rpcInternalServerError(message: string, details?: any): never {
     throw new RpcException(payload);
 }
 
-export function rpcValidationError(message: string, details?: any): never {
-    const payload: RpcErrorPayload = { code: 'VALIDATION_ERROR', message, details };
-    throw new RpcException(payload);
-}
-
 export function rpcUnauthorized(message: string, details?: any): never {
     const payload: RpcErrorPayload = { code: 'UNAUTHORIZED', message, details };
     throw new RpcException(payload);
