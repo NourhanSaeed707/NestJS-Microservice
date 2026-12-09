@@ -1,10 +1,11 @@
 import { RpcErrorPayload } from "./rpc.types";
 import { RpcException } from "@nestjs/microservices";
+// in this file we throw the errors 
 
-
-export function rpcBadRequest(message: string, details?: any): never {
+export function rpcBadRequest(message: string, details?: any): never { // never: because this function never returns, it always throws an error
+    // we create the payload object with the error code, message and details
     const payload: RpcErrorPayload = { code: 'BAD_REQUEST', message, details };
-    throw new RpcException(payload);
+    throw new RpcException(payload); // we throw NestJS RpcException with the payload object
 }
 
 export function rpcNotFound(message: string, details?: any): never {
