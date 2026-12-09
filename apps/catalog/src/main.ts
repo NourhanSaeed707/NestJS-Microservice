@@ -2,7 +2,7 @@ import { NestFactory } from "@nestjs/core";
 import { CatalogModule } from "./catalog.module.js";
 import { Logger } from "@nestjs/common";
 import { MicroserviceOptions, Transport } from "@nestjs/microservices";
-import { isDurable } from "@nestjs/core/helpers/is-durable.js";
+import { applyToMicroserviceLayer } from '../../../libs/rpc/src/rpc.setup.js';
 
 async function bootstrap() {
   process.title = 'catalog';
@@ -22,6 +22,7 @@ async function bootstrap() {
       }
     }
   );
+  applyToMicroserviceLayer(app);
   app.enableShutdownHooks();
   await app.listen();
   logger.log(`Catalog RMQ listening on queue ${queue} via ${rmqUrl}`);

@@ -2,7 +2,7 @@ import { INestMicroservice, ValidationPipe } from '@nestjs/common';
 import { RpcAllExceptionFilter } from './rpc-exception.filter';
 
 // This job is to apply the same validation rules and error-handling logic to every microservice instead of writing them repeatedly.
-export function applyToMicroservice(app: INestMicroservice) {
+export function applyToMicroserviceLayer(app: INestMicroservice) {
     //INestMicroservice: is a TypeScript interface that  defines the structure and methods available on NestJS microservice instance.
   app.useGlobalPipes( // This tells NestJs to validate incoming requests automatically using the ValidationPipe class.
     new ValidationPipe({
