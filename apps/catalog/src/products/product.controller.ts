@@ -1,6 +1,6 @@
 import { Controller } from '@nestjs/common';
 import { MessagePattern, Payload } from '@nestjs/microservices';
-import { CreateProductDto } from './product.dto.js';
+import { CreateProductDto, GetProductByIdDto } from './product.dto.js';
 import { ProductService } from './products.service.js';
 
 @Controller()
@@ -19,5 +19,10 @@ export class ProductController {
   @MessagePattern('product.list')
   list() {
     return this.productService.listProducts();
+  }
+
+  @MessagePattern('product.getById')
+  getById(@Payload() payload: GetProductByIdDto) {
+    return this.productService.getProductById(payload);
   }
 }
