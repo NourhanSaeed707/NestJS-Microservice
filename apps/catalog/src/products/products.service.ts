@@ -1,8 +1,11 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Product, ProductDocument } from './product.schema.js';
-import { Model } from 'mongoose';
-import { rpcBadRequest } from '../../../../libs/rpc/src/rpc.helpers.js';
+import { isValidObjectId, Model } from 'mongoose';
+import {
+  rpcBadRequest,
+  rpcNotFound,
+} from '../../../../libs/rpc/src/rpc.helpers.js';
 
 @Injectable()
 export class ProductService {
@@ -45,5 +48,16 @@ export class ProductService {
 
   async listProducts() {
     return this.productModel.find().sort({ createdAt: -1 }).exec();
+  }
+
+  async getProductById(input: { id: string }) {
+    if (!isValidObjectId(input.id)) {
+      rpcBadRequest('Invalide product id');
+    }
+    const product = await this.productModel.findById(input.id).exec();
+    if (!product) {
+      rpcNotFound('Product is not present in db');
+    }
+    return product;
   }
 }
