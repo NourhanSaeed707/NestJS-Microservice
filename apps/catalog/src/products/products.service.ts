@@ -38,7 +38,12 @@ export class ProductService {
       price: input.price,
       status: input.status === 'ACTIVE' ? 'ACTIVE' : 'DRAFT',
       imageUrl: input.imageUrl ?? '',
-      createdByClerkUserId: input.createdByClerkUserId 
-    })
+      createdByClerkUserId: input.createdByClerkUserId,
+    });
+    return newlyCreatedProduct;
+  }
+
+  async listProducts() {
+    return this.productModel.find().sort({ createdAt: -1 }).exec();
   }
 }
