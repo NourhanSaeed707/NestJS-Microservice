@@ -1,9 +1,24 @@
-import { Controller, Inject } from '@nestjs/common';
+import { Body, Controller, Inject, Post } from '@nestjs/common';
 import { ClientProxy } from '@nestjs/microservices';
+import { CurrentUser } from '../auth/current-user.decorator.js';
+import type { UserContext } from '../auth/auth.types.js';
 
 @Controller()
 export class ProductsHttpController {
   constructor(
     @Inject('CATALOG_CLIENT') private readonly catalogClient: ClientProxy,
-  ) { }
+  ) {}
+
+  @Post('product')
+  async createProduct(
+    @CurrentUser() user: UserContext,
+    @Body()
+    body: {
+      name: string;
+      description: string;
+      price: number;
+      status?: string;
+      imageUrl?: string;
+    },
+  ) {}
 }
