@@ -3,6 +3,16 @@ import { ClientProxy } from '@nestjs/microservices';
 import { CurrentUser } from '../auth/current-user.decorator.js';
 import type { UserContext } from '../auth/auth.types.js';
 
+type product = {
+  _id: string;
+  name: string;
+  description: string;
+  price: number;
+  status: 'DRAFT' | 'ACTIVE';
+  imageUrl: string | undefined;
+  createdByClerkUserId: string | undefined;
+};
+
 @Controller()
 export class ProductsHttpController {
   constructor(
