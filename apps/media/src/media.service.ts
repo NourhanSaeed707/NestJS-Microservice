@@ -1,12 +1,68 @@
 import { Injectable } from '@nestjs/common';
+import { initCloudinary } from './cloudinary/cloudinary.js';
+import { InjectModel } from '@nestjs/mongoose';
+import { Model } from 'mongoose';
+import { Media, MediaDocument } from './media/media.schema.js';
+import {
+  rpcBadRequest,
+  rpcNotFound,
+} from '../../../libs/rpc/src/rpc.helpers.js';
+import { UploadApiResponse } from 'cloudinary';
 
 @Injectable()
 export class MediaService {
+  private readonly cloudinary = initCloudinary();
+  constructor(
+    @InjectModel(Media.name) private readonly mediaModel: Model<MediaDocument>,
+  ) {}
+
+  async uploadProductImage(input: {
+    fileName: string;
+    miniType: string;
+    base64: string;
+    uploadByUserId: string;
+  }) {
+    if (!input.base64) {
+      rpcBadRequest('Image base64 is needed');
+    }
+    if (!input.miniType.startsWith('image/')) {
+      rpcBadRequest('Only images are allowed');
+    }
+    const buffer = Buffer.from(input.base64, 'base64');
+    if (!buffer.length) {
+      rpcBadRequest('Invalid image data');
+    }
+
+    const uploadResult = await new Promise<UploadApiErrorResponse | undefined>(
+      (resolve, reject) => {
+        const stream = this.cloudinary.uploader.upload_stream(
+          {
+            folder: 'nestjs-microservice/products',
+            resource_type: 'image',
+          },
+          (err, result) => {
+            if (err) {
+              reject(err);
+              return;
+            }
+            resolve(result);
+          },
+        );
+        stream.end(buffer);
+      },
+    );
+    const url = uploadResult?.secure_url || uploadResult?.url;
+    const publicId = uploadResult?.public_id;
+    if (!url || !publicId) {
+      rpcBadRequest('Cloudinary upload did not return proper response');
+    }
+  }
+
   ping() {
     return {
       ok: true,
       service: 'media',
-      now: new Date().toISOString()
-    }
+      now: new Date().toISOString(),
+    };
   }
 }

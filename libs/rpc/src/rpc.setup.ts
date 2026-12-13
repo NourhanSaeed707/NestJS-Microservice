@@ -1,5 +1,5 @@
 import { INestMicroservice, ValidationPipe } from '@nestjs/common';
-import { RpcAllExceptionFilter } from './rpc-exception.filter';
+import { RpcAllExceptionFilter } from './rpc-exception.filter.js';
 
 // This job is to apply the same validation rules and error-handling logic to every microservice instead of writing them repeatedly.
 export function applyToMicroserviceLayer(app: INestMicroservice) {
