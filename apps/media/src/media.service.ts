@@ -63,7 +63,9 @@ export class MediaService {
       productId: undefined,
     });
     return {
-      mediaId: String(mediaDoc._id)
+      mediaId: String(mediaDoc._id),
+      url,
+      publicId
     }
   }
 
