@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Get,
   HttpException,
   HttpStatus,
   Inject,
@@ -12,6 +13,7 @@ import type { UserContext } from '../auth/auth.types.js';
 import { mapRpcErrorToHttp } from '../../../../libs/rpc/src/http/rpc-error.mapper.js';
 import { firstValueFrom } from 'rxjs';
 import { AdminOnly } from '../auth/admin.decorator.js';
+import { Public } from '../auth/public.decorator.js';
 
 type Product = {
   _id: string;
@@ -23,13 +25,13 @@ type Product = {
   createdByClerkUserId: string | undefined;
 };
 
-@Controller()
+@Controller('/products')
 export class ProductsHttpController {
   constructor(
     @Inject('CATALOG_CLIENT') private readonly catalogClient: ClientProxy,
   ) {}
 
-  @Post('product')
+  @Post('/')
   @AdminOnly
   async createProduct(
     @CurrentUser() user: UserContext,
@@ -59,5 +61,15 @@ export class ProductsHttpController {
       mapRpcErrorToHttp(err);
     }
     return product;
+  }
+
+  @Get('/')
+  @Public()
+  async listProducts() {
+    try {
+      return await firstValueFrom(this.catalogClient.send('product.list', {}));
+    } catch (error) {
+      mapRpcErrorToHttp(error);
+    }
   }
 }
