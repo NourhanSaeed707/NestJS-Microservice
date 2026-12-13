@@ -11,6 +11,7 @@ import { CurrentUser } from '../auth/current-user.decorator.js';
 import type { UserContext } from '../auth/auth.types.js';
 import { mapRpcErrorToHttp } from '../../../../libs/rpc/src/http/rpc-error.mapper.js';
 import { firstValueFrom } from 'rxjs';
+import { AdminOnly } from '../auth/admin.decorator.js';
 
 type Product = {
   _id: string;
@@ -29,6 +30,7 @@ export class ProductsHttpController {
   ) {}
 
   @Post('product')
+  @AdminOnly
   async createProduct(
     @CurrentUser() user: UserContext,
     @Body()
