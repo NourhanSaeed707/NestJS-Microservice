@@ -33,7 +33,7 @@ export class MediaService {
       rpcBadRequest('Invalid image data');
     }
 
-    const uploadResult = await new Promise<UploadApiErrorResponse | undefined>(
+    const uploadResult = await new Promise<UploadApiResponse | undefined>(
       (resolve, reject) => {
         const stream = this.cloudinary.uploader.upload_stream(
           {
