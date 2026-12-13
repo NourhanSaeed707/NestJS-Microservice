@@ -1,4 +1,7 @@
-import { Prop, Schema } from '@nestjs/mongoose';
+import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
+import { HydratedDocument, HydrateOptions } from 'mongoose';
+
+export type MediaDocument = HydratedDocument<Media>;
 
 //timestamps: true -> option tells Mongoose to automatically add two fields to every document:
 // createdAt: When the document was created.
@@ -18,3 +21,5 @@ export class Media {
   @Prop({ required: false, index: true })
   productId?: string;
 }
+
+export const MediaSchema = SchemaFactory.createForClass(Media);
