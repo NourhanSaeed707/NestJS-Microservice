@@ -5,6 +5,7 @@ import {
   HttpException,
   HttpStatus,
   Inject,
+  Param,
   Post,
 } from '@nestjs/common';
 import { ClientProxy } from '@nestjs/microservices';
@@ -68,6 +69,18 @@ export class ProductsHttpController {
   async listProducts() {
     try {
       return await firstValueFrom(this.catalogClient.send('product.list', {}));
+    } catch (error) {
+      mapRpcErrorToHttp(error);
+    }
+  }
+
+  @Get('/:id')
+  @Public()
+  async getProduct(@Param('id') id: string) {
+    try {
+      return await firstValueFrom(
+        this.catalogClient.send('product.getById', { id }),
+      );
     } catch (error) {
       mapRpcErrorToHttp(error);
     }
