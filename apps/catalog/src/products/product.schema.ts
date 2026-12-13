@@ -17,7 +17,12 @@ export class Product {
   @Prop({ required: true })
   price: number;
 
-  @Prop({ required: true, enum: ['DRAFT', 'ACTIVE'], default: 'DRAFT' })
+  @Prop({
+    type: String,
+    required: true,
+    enum: ['DRAFT', 'ACTIVE'],
+    default: 'DRAFT',
+  })
   status: ProductStatus;
 
   @Prop({ required: false })
