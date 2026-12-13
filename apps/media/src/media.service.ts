@@ -56,6 +56,15 @@ export class MediaService {
     if (!url || !publicId) {
       rpcBadRequest('Cloudinary upload did not return proper response');
     }
+    const mediaDoc = await this.mediaModel.create({
+      url,
+      publicId,
+      uploadByUserId: input.uploadByUserId,
+      productId: undefined,
+    });
+    return {
+      mediaId: String(mediaDoc._id)
+    }
   }
 
   ping() {
