@@ -83,7 +83,7 @@ export class ProductsHttpController {
       description: body.description,
       price: Number(body.price),
       status: body.status,
-      imageUrl: '',
+      imageUrl,
       createdByClerkUserId: user.clerkUserId,
     };
     try {
@@ -92,6 +92,19 @@ export class ProductsHttpController {
       );
     } catch (err) {
       mapRpcErrorToHttp(err);
+    }
+    if (mediaId) {
+      try {
+        await firstValueFrom(
+          this.mediaClient.send('media.attachToProduct', {
+            mediaId,
+            productId: String(product._id),
+            attachedByUserId: user.clerkUserId,
+          }),
+        );
+      } catch (error) {
+        mapRpcErrorToHttp(error);
+      }
     }
     return product;
   }
