@@ -7,6 +7,7 @@ import {
   Inject,
   Param,
   Post,
+  UploadedFile,
   UseInterceptors,
 } from '@nestjs/common';
 import { ClientProxy } from '@nestjs/microservices';
@@ -32,6 +33,7 @@ type Product = {
 export class ProductsHttpController {
   constructor(
     @Inject('CATALOG_CLIENT') private readonly catalogClient: ClientProxy,
+    @Inject('MEDIA_CLIENT') private readonly mediaClient: ClientProxy,
   ) {}
 
   @Post('/')
@@ -45,6 +47,7 @@ export class ProductsHttpController {
   )
   async createProduct(
     @CurrentUser() user: UserContext,
+    @UploadedFile() file: any,
     @Body()
     body: {
       name: string;
@@ -54,6 +57,25 @@ export class ProductsHttpController {
       imageUrl?: string;
     },
   ) {
+    let imageUrl: string | undefined = undefined;
+    let mediaId: string | undefined = undefined;
+    if (file) {
+      const base64 = file.buffer.toString('base64');
+      try {
+        const uploadResult = await firstValueFrom(
+          this.mediaClient.send('media.uploadProductImage', {
+            fileName: file.originalName,
+            mimeType: file.mimeType,
+            base64,
+            uploadByUserId: user.clerkUserId,
+          }),
+        );
+        imageUrl = uploadResult.url;
+      } catch (error) {
+        mapRpcErrorToHttp(error);
+      }
+    }
+
     let product: Product;
     const payload = {
       name: body.name,
