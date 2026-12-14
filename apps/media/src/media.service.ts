@@ -70,17 +70,28 @@ export class MediaService {
   }
 
   async attachToProduct(input: { mediaId: string; productId: string }) {
-    const upload = await this.mediaModel.findByIdAndUpdate(
-      input.mediaId,
-      {
-        $set: {
-          productId: input.productId,
+    const updated = await this.mediaModel
+      .findByIdAndUpdate(
+        input.mediaId,
+        {
+          $set: {
+            productId: input.productId,
+          },
         },
-      },
-      {
-        new: true,
-      },
-    );
+        {
+          new: true,
+        },
+      )
+      .exec();
+    if (!updated) {
+      rpcNotFound('media not found');
+    }
+    return {
+      mediaId: String(updated._id),
+      productId: updated.productId,
+      url: updated.url,
+      publicId: updated.publicId,
+    };
   }
 
   ping() {
