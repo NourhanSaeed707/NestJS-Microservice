@@ -1,9 +1,16 @@
 import { Module } from '@nestjs/common';
 import { MediaController } from './media.controller.js';
 import { MediaService } from './media.service.js';
+import { ConfigModule } from '@nestjs/config';
+import { MongooseModule } from '@nestjs/mongoose';
 
 @Module({
-  imports: [],
+  imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+    }),
+    MongooseModule.forRoot(process.env.MONGO_URI_MEDIA as string),
+  ],
   controllers: [MediaController],
   providers: [MediaService],
 })
