@@ -7,6 +7,7 @@ import {
   Inject,
   Param,
   Post,
+  UseInterceptors,
 } from '@nestjs/common';
 import { ClientProxy } from '@nestjs/microservices';
 import { CurrentUser } from '../auth/current-user.decorator.js';
@@ -15,6 +16,7 @@ import { mapRpcErrorToHttp } from '../../../../libs/rpc/src/http/rpc-error.mappe
 import { firstValueFrom } from 'rxjs';
 import { AdminOnly } from '../auth/admin.decorator.js';
 import { Public } from '../auth/public.decorator.js';
+import { FileInterceptor } from '@nestjs/platform-express';
 
 type Product = {
   _id: string;
@@ -34,6 +36,13 @@ export class ProductsHttpController {
 
   @Post('/')
   @AdminOnly
+  @UseInterceptors(
+    FileInterceptor('image', {
+      limits: {
+        fieldSize: 5 * 1024 * 1024,
+      },
+    }),
+  )
   async createProduct(
     @CurrentUser() user: UserContext,
     @Body()
