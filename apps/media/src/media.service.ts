@@ -8,6 +8,7 @@ import {
   rpcNotFound,
 } from '../../../libs/rpc/src/rpc.helpers.js';
 import { UploadApiResponse } from 'cloudinary';
+import { UploadProductImageDto } from './media/media.dto.js';
 
 @Injectable()
 export class MediaService {
@@ -16,16 +17,11 @@ export class MediaService {
     @InjectModel(Media.name) private readonly mediaModel: Model<MediaDocument>,
   ) {}
 
-  async uploadProductImage(input: {
-    fileName: string;
-    miniType: string;
-    base64: string;
-    uploadByUserId: string;
-  }) {
+  async uploadProductImage(input: UploadProductImageDto) {
     if (!input.base64) {
       rpcBadRequest('Image base64 is needed');
     }
-    if (!input.miniType.startsWith('image/')) {
+    if (!input.mimeType.startsWith('image/')) {
       rpcBadRequest('Only images are allowed');
     }
     const buffer = Buffer.from(input.base64, 'base64');
