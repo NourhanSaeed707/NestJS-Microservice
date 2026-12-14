@@ -65,8 +65,22 @@ export class MediaService {
     return {
       mediaId: String(mediaDoc._id),
       url,
-      publicId
-    }
+      publicId,
+    };
+  }
+
+  async attachToProduct(input: { mediaId: string; productId: string }) {
+    const upload = await this.mediaModel.findByIdAndUpdate(
+      input.mediaId,
+      {
+        $set: {
+          productId: input.productId,
+        },
+      },
+      {
+        new: true,
+      },
+    );
   }
 
   ping() {
