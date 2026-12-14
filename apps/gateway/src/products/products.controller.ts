@@ -71,6 +71,7 @@ export class ProductsHttpController {
           }),
         );
         imageUrl = uploadResult.url;
+        mediaId = uploadResult.mediaId;
       } catch (error) {
         mapRpcErrorToHttp(error);
       }
